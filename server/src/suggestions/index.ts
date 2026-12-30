@@ -84,13 +84,17 @@ export class Suggestions {
         this.updateSuggestions()
     }
 
+    private current?: {version?: number, token?: boolean};
+
     updateSuggestions = (stdlibVersion?: number, isTokenContext?: boolean) => {
+        if (this.current && this.current.version === stdlibVersion && this.current.token === isTokenContext) return;
 
         const types = getTypes(stdlibVersion, isTokenContext);
         const functions = getFunctionsDoc(stdlibVersion, isTokenContext);
         const globalVariables = getVarsDoc(stdlibVersion, isTokenContext);
 
 
+        this.current = {version: stdlibVersion, token: isTokenContext};
         this.types.length = 0;
         this.functions.length = 0;
         this.globalVariables.length = 0;

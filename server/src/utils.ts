@@ -1,4 +1,4 @@
-import {CompletionItem, CompletionItemKind, Position} from 'vscode-languageserver-types';
+import {CompletionItem, CompletionItemKind} from 'vscode-languageserver-types';
 import {isList, isPrimitive, isStruct, isUnion, listToString, unionToString} from './suggestions';
 import {TFunction, TList, TStruct, TStructField, TType, TUnion} from '@waves/ride-js'
 import {Context, suggestions, TPosition} from "./context";
@@ -7,13 +7,6 @@ import * as jsonSuggestions from './suggestions/suggestions.json';
 export const ctx = new Context();
 const { types, functions, globalVariables, globalSuggestions } = suggestions;
 
-
-//======================DEFINITION=========================
-
-export function getVarDefinition(word: string, { line: row, character: col }: Position) {
-    const variable = ctx.getVariablesByPos({ row, col }).reverse().find(({ name: varName }) => varName === word);
-    return variable && variable.pos ? {line: variable.pos.row, character: variable.pos.col} : undefined
-}
 
 //======================COMPLETION=========================
 
@@ -120,16 +113,16 @@ export function getSignatureHelpResult(word: string, isShift: boolean) {
 
 //======================Hover==============================
 
-export function getHoverResult(word: string, inputWords: string[]) {
+export function getHoverResult(word: string, inputWords: string[], inferred?: string) {
 
     const getHoverFunctionDoc = (func: TFunction) => `**${func.name}** (${func.args.length > 0 ?
         `\n${func.args.map(({ name, type, doc }) => `\n * ${`${name}: ${getFunctionArgumentString(type)} - ${doc}`} \n`)}\n` :
         ' '}) : ${getFunctionArgumentString(func.resultType)} \n>_${func.doc}_`;
     return unique(
-        getLadderCompletion(ctx, inputWords)
+        (inferred ? [inferred] : getLadderCompletion(ctx, inputWords)
             .filter(({ name }) => name === word).map(item => `**${item.name}**: ` + getTypeDoc(item))
             .concat(ctx.variables.filter(({ name }) => name === word)
-                .map(({ type }) => type ? getTypeDoc({ name: '', type: type }, true) : 'Unknown'))
+                .map(({ type }) => type ? getTypeDoc({ name: '', type: type }, true) : 'Unknown')))
             .concat(globalVariables.filter(({ name }) => name === word).map(({ doc }) => doc))
             .concat(getFunctionsByName(word).map((func: TFunction) => getHoverFunctionDoc(func)))
             .concat(types.filter(({ name }) => name === word).map(item => getTypeDoc(item)))
