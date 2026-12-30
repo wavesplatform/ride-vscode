@@ -15,29 +15,27 @@
   "scripts": {},
   "dependencies": {
     "@types/vscode": "^1.116.0",
-    "@waves/ride-js": "^2.3.0",
-    "@waves/waves-repl": "3.1.0-snapshot.1",
-    "long": "^5.3.2",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5",
-    "vscode-jsonrpc": "8.2.1",
-    "vscode-languageclient": "9.0.1",
-    "vscode-languageserver-protocol": "3.17.5"
+    "@waves/ride-js": "^3.1.0",
+    "@waves/waves-repl": "4.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vscode-jsonrpc": "10.0.2",
+    "vscode-languageclient": "12.0.0",
+    "vscode-languageserver-protocol": "3.18.7"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vscode/test-electron": "^2.5.2",
-    "autoprefixer": "^10.5.0",
-    "css-loader": "^7.1.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vscode/test-electron": "^4.0.0",
+    "autoprefixer": "^10.7.1",
+    "css-loader": "^7.1.5",
     "postcss-flexbugs-fixes": "^5.0.2",
-    "postcss-inline-svg": "^6.0.0",
-    "postcss-loader": "^8.2.1",
+    "postcss-loader": "^8.2.2",
     "style-loader": "^4.0.0",
-    "ts-loader": "^9.5.7",
+    "ts-loader": "^9.6.2",
     "typescript": "6.0.3",
-    "webpack": "^5.106.2",
-    "webpack-cli": "^6.0.1"
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0"
   }
 }

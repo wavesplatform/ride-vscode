@@ -2,8 +2,7 @@
 	"extends": "../tsconfig.base.json",
 	"compilerOptions": {
 		"target": "es6",
-		"module": "commonjs",
-		"moduleResolution": "node",
+		"module": "Node16",
 		"resolveJsonModule": true,
 		"sourceMap": true,
 		"outDir": "out",

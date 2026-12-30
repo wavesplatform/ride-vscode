@@ -11,5 +11,11 @@ extension/node_modules/**
 !extension/node_modules/vscode-languageclient/**
 !extension/node_modules/vscode-languageserver-protocol/**
 !extension/node_modules/vscode-languageserver-types/**
+!extension/node_modules/vscode-languageserver-textdocument/**
+!extension/node_modules/semver/**
+!extension/node_modules/minimatch/**
+!extension/node_modules/@isaacs/nonrecursive-glob-match/**
+!extension/node_modules/brace-expansion/**
+!extension/node_modules/balanced-match/**
 !assets/*
 !extension/out/repl/*

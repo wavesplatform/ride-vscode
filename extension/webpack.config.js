@@ -12,14 +12,12 @@ module.exports = {
         rules: [
             {
                 test: /\.(ts|tsx)$/,
-                use: {
-                    loader: "ts-loader",
-                    options: {
-                        transpileOnly: true,
-                        configFile: path.join(__dirname, "tsconfig.webpack.json")
-                    }
-                },
+                use: "ts-loader",
                 exclude: /node_modules/
+            },
+            {
+                test: /\.svg$/,
+                type: 'asset/inline'
             },
             {
                 test: /\.css$/,
@@ -37,7 +35,6 @@ module.exports = {
                             postcssOptions: {
                                 plugins: [
                                     require('postcss-flexbugs-fixes'),
-                                    require('postcss-inline-svg'),
                                     autoprefixer({
                                         overrideBrowserslist: [
                                             '>1%',
@@ -57,9 +54,6 @@ module.exports = {
     },
     mode: "production",
     resolve: {
-        alias: {
-            "@waves/waves-repl$": path.resolve(__dirname, "..", "..", "waves-repl", "src", "index.tsx")
-        },
         extensions: [".js", ".jsx", ".ts", ".tsx"]
     }
 };
