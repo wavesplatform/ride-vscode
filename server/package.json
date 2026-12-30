@@ -14,6 +14,7 @@
 	],
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json",
+		"test": "tsc -p tsconfig.json && node --test test/*.test.cjs",
 		"prepublishOnly": "npm run build"
 	},
 	"engines": {
@@ -25,12 +26,13 @@
 		"directory": "server"
 	},
 	"dependencies": {
-		"@waves/ride-js": "^2.3.0",
-		"vscode-languageserver": "^9.0.1",
-		"vscode-uri": "^3.1.0"
+		"@waves/ride-js": "^3.1.0",
+		"vscode-languageserver": "^11.0.2",
+		"vscode-uri": "^3.2.0",
+		"vscode-languageserver-types": "^3.18.6"
 	},
 	"devDependencies": {
-		"@types/node": "^25.9.2",
+		"@types/node": "^26.6.12",
 		"typescript": "6.0.3"
 	}
 }

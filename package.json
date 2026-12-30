@@ -106,10 +106,10 @@
 	},
 	"devDependencies": {
 		"@types/mocha": "^10.0.10",
-		"@types/node": "^25.9.2",
+		"@types/node": "^26.6.12",
 		"typescript": "6.0.3"
 	},
 	"dependencies": {
-		"vscode-languageserver-types": "^3.17.5"
+		"vscode-languageserver-types": "^3.18.6"
 	}
 }
