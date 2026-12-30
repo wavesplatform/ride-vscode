@@ -26,12 +26,20 @@ const noRangeError = (msg: string) => ({
 });
 
 export class LspService {
-    constructor(private fileContentProvider: IFileContentProvider) {
+    constructor(private fileContentProvider?: IFileContentProvider) {
     };
 
     public static TextDocument = TextDocument;
 
-    public validateTextDocument(document: TextDocument): Diagnostic[] {
+    private readImport(uri: string, documentUri: string): string | undefined {
+        try {
+            return this.fileContentProvider?.getContent(uri, documentUri);
+        } catch {
+            return undefined;
+        }
+    }
+
+    public validateTextDocument(document: TextDocument, libraries?: Record<string, string>): Diagnostic[] {
         let diagnostics: Diagnostic[] = [];
 
         const info = scriptInfo(document.getText());
@@ -44,12 +52,15 @@ export class LspService {
         const {stdLibVersion, scriptType, imports} = info;
 
         suggestions.updateSuggestions(stdLibVersion, scriptType === 2);
-        let libraries: Record<string, string> = {};
-        for (let uri of imports) {
-            try {
-                libraries[uri] = this.fileContentProvider.getContent(uri, document.uri)
-            } catch (e) {
-                diagnostics.push(noRangeError(`Failed to resolve file "${uri}"`))
+        if (libraries === undefined) {
+            libraries = {};
+            for (const uri of imports) {
+                const content = this.readImport(uri, document.uri);
+                if (content === undefined) {
+                    diagnostics.push(noRangeError(`Failed to resolve file "${uri}"`));
+                } else {
+                    libraries[uri] = content;
+                }
             }
         }
 
